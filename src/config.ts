@@ -48,7 +48,7 @@ export const siteConfig = {
     aboutSecond: 'Cada procedimento é pensado para oferecer o tratamento adequado às características e necessidades do seu veículo, respeitando seus materiais e acabamento.',
   },
   images: {
-    hero: asset('hero/bmw-serie-3.webp'),
+    hero: asset('hero/bmw-branca-hero.png'),
     about: asset('about/bodywork-detail.webp'),
     portfolio: asset('portfolio/bmw-detalhe.jpg'),
     final: asset('hero/final-cta.webp'),
