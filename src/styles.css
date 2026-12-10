@@ -294,5 +294,13 @@ img{display:block;max-width:100%}
 @media(max-width:520px){.brand{font-size:1.17rem;gap:9px}.brand__monogram{width:34px;height:34px;font-size:1.15rem}.brand__monogram span{font-size:.7rem}.section-heading--center{text-align:left}.section-heading--center>p:not(.eyebrow){margin-inline:0}.services__grid{grid-template-columns:1fr;gap:18px}.service-card h3{font-size:2rem}.comparison{height:295px}.comparison>img{object-position:68% center}.comparison__label{top:14px;padding:8px 9px;font-size:.58rem}.comparison__label--after{left:12px}.comparison__label--before{right:12px}.comparison__handle{width:42px;height:42px}.about__visual{height:350px}.pillars__grid{grid-template-columns:1fr}.pillar,.pillar:not(:first-child),.pillar:nth-child(3){padding:25px 0;border-left:0;border-top:1px solid #333}.pillar:first-child{border-top:0}.pillar h3{margin:15px 0 5px}.gallery-grid{grid-auto-rows:170px}.gallery-item__caption{bottom:12px;left:12px;font-size:1.25rem}.gallery-item__plus{top:8px;right:10px}.gallery-section__note{line-height:1.6}.final-cta{min-height:510px;padding:90px 0}.final-cta .button{width:100%}.site-footer__grid{grid-template-columns:1fr 1fr;gap:50px 20px;padding-bottom:55px}.site-footer__brand,.site-footer__contact{grid-column:1/-1}.site-footer__bottom{flex-direction:column;gap:10px}.quote-dialog{padding:30px 24px}.quote-dialog h2{font-size:2.5rem}}
 @media(max-width:520px){.site-header .brand img{width:116px;height:55px}}
 .site-footer .brand img{width:238px;height:136px}
+@media(max-width:520px){
+  .services__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px;margin-top:30px}
+  .service-card{padding:14px 12px}
+  .service-card__top{margin-bottom:10px}
+  .service-card__icon{width:34px;height:34px}
+  .service-card__index,.service-card p,.service-card .button--text{display:none}
+  .service-card h3{font-size:clamp(1.35rem,6vw,1.55rem);line-height:1.08;overflow-wrap:normal}
+}
 @media(max-width:375px){.container{width:calc(100% - 34px)}.gallery-grid{grid-auto-rows:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
