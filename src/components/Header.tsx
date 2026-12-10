@@ -33,8 +33,7 @@ export default function Header() {
     <header className={`site-header ${scrolled || open ? 'site-header--solid' : ''}`}>
       <div className="container site-header__inner">
         <a href="#inicio" className="brand" aria-label={`${siteConfig.brand.name}, ir ao início`} onClick={() => setOpen(false)}>
-          {siteConfig.brand.logo ? <img src={siteConfig.brand.logo} alt="" /> : <span className="brand__monogram" aria-hidden="true">E<span>A</span></span>}
-          <span>{siteConfig.brand.name}</span>
+          <img src={siteConfig.brand.logo} alt="" />
         </a>
         <nav className={`main-nav ${open ? 'main-nav--open' : ''}`} id="main-navigation" aria-label="Navegação principal">
           {links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>)}

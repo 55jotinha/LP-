@@ -47,30 +47,35 @@ export default function Gallery() {
         <div className="portfolio-banner__content section-heading">
           <p className="eyebrow">NOSSO PORTFÓLIO</p>
           <h2 id="gallery-title">Excelência sob <br /><em>todos os ângulos.</em></h2>
-          <p>Uma visão do cuidado, da técnica e dos detalhes que inspiram nosso trabalho.</p>
+          <p>Conheça veículos atendidos pela PerfectdetailCar e veja de perto os detalhes do nosso trabalho.</p>
           <button className="button button--gold portfolio-banner__button" ref={triggerRef}
             aria-haspopup="dialog" onClick={() => setOpen(true)}>
             Explorar galeria <ArrowUpRight size={18} aria-hidden="true" />
           </button>
         </div>
         <img className="portfolio-banner__image" src={siteConfig.images.portfolio}
-          alt="Imagem ilustrativa de Honda Civic G9 preto em uma estética automotiva" loading="lazy" />
+          alt="Haval cinza no estúdio PerfectdetailCar" loading="lazy" />
       </div>
       <dialog className="portfolio-dialog" ref={dialogRef} onClose={() => setOpen(false)}
         aria-labelledby="portfolio-dialog-title">
         {open && <>
           <div className="portfolio-dialog__header">
-            <div><h2 id="portfolio-dialog-title">Nosso portfólio</h2><p>GALERIA ILUSTRATIVA · IMAGENS CRIADAS PARA ESTE MODELO</p></div>
+            <div><h2 id="portfolio-dialog-title">Nosso portfólio</h2><p>HAVAL · MERCEDES · BMW</p></div>
             <button className="icon-button" autoFocus onClick={() => dialogRef.current?.close()} aria-label="Fechar galeria"><X /></button>
           </div>
           <div className="portfolio-dialog__grid">
-            {siteConfig.gallery.map((item, index) => (
-              <button className="portfolio-thumb" key={item.image + index}
-                ref={element => { thumbnailRefs.current[index] = element }}
-                onClick={() => setSelected(index)} aria-label={`Ampliar imagem: ${item.caption}`}>
-                <img src={item.image} alt={item.alt} loading="lazy" />
-                <span>{item.caption}<span aria-hidden="true">+</span></span>
-              </button>
+            {[0, 2, 4].map(start => (
+              <div className="portfolio-dialog__pair" key={start}>
+                {siteConfig.gallery.slice(start, start + 2).map((item, offset) => {
+                  const index = start + offset
+                  return <button className="portfolio-thumb" key={item.image}
+                    ref={element => { thumbnailRefs.current[index] = element }}
+                    onClick={() => setSelected(index)} aria-label={`Ampliar imagem: ${item.caption}`}>
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                    <span>{item.caption}<span aria-hidden="true">+</span></span>
+                  </button>
+                })}
+              </div>
             ))}
           </div>
         </>}
@@ -86,7 +91,7 @@ export default function Gallery() {
         }}>
         {selected !== null && <>
           <div className="portfolio-viewer__header">
-            <span>IMAGEM ILUSTRATIVA · {selected + 1} / {count}</span>
+            <span>PORTFÓLIO REAL · {selected + 1} / {count}</span>
             <button className="icon-button" autoFocus onClick={() => lightboxRef.current?.close()} aria-label="Fechar imagem ampliada"><X /></button>
           </div>
           <img src={siteConfig.gallery[selected].image} alt={siteConfig.gallery[selected].alt} />

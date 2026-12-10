@@ -45,6 +45,7 @@ export default function App() {
   const whatsApp = whatsappUrl(generalQuoteMessage)
 
   return <QuoteProvider>
+    <svg className="logo-filter-definition" aria-hidden="true" focusable="false" width="0" height="0"><filter id="logo-ink-to-white" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 -1 0 1  0 0 -0.35 0 1  0 0 0 0 1  0 0 0 1 0" /></filter></svg>
     <Header />
     <main><Hero /><Services /><BeforeAfter /><About /><Location /><Gallery /><Reviews /><FinalCta /></main>
     <Footer />

@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
-          <a href="#inicio" className="brand">{siteConfig.brand.logo ? <img src={siteConfig.brand.logo} alt="" /> : <span className="brand__monogram" aria-hidden="true">E<span>A</span></span>}<span>{siteConfig.brand.name}</span></a>
+          <a href="#inicio" className="brand" aria-label={`${siteConfig.brand.name}, ir ao início`}><img src={siteConfig.brand.logo} alt="" /></a>
           <p>Estética automotiva com precisão, cuidado e respeito a cada detalhe do seu veículo.</p>
         </div>
         <div className="site-footer__column"><h3>Navegação</h3><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#resultados">Resultados</a><a href="#sobre">Sobre nós</a><a href="#portfolio">Galeria</a><a href="#contato">Contato</a></div>
